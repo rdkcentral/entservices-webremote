@@ -384,7 +384,8 @@ namespace Plugin {
 
             const Core::hresult result = voice->VoiceSessionRequest(Exchange::VoiceSessionRequestType::MIC_TRANSCRIPTION,
                 Core::OptionalType<string>(text), Core::OptionalType<string>(), Core::OptionalType<string>(),
-                Core::OptionalType<string>(string(VOICE_NAME)), accepted, sessionId);
+                Core::OptionalType<string>(string(VOICE_NAME)), Core::OptionalType<string>(), Core::OptionalType<uint32_t>(),
+                accepted, sessionId);
 
             success = ((result == Core::ERROR_NONE) && accepted);
             voice->Release();
